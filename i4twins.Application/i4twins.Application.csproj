@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\i4twins.Domain\i4twins.Domain.csproj" />
+    <ProjectReference Include="..\i4twins.Infrastructure.Persistance\i4twins.Infrastructure.Persistance.csproj" />
+  </ItemGroup>
+
+</Project>
