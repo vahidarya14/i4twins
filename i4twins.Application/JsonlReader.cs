@@ -15,7 +15,7 @@ public sealed class JsonlReader
         int invalid = 0;
 
         string? line;
-        List<string> metrics = ["temperature", "pressure", "vibration"];
+        var metrics = SensorData.ValidMetrics;
         IList<SensorData?> items = [];
 
         await using var stream = File.OpenRead(job.FilePath);

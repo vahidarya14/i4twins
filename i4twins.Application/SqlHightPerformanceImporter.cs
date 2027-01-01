@@ -27,10 +27,10 @@ public sealed class SqlHightPerformanceImporter(JsonlReader processor, Appdbcont
     SensorImportResult Import(IEnumerable<SensorData?> items)
     {
         ArgumentNullException.ThrowIfNull(items);
-        string _connectionString = config.GetConnectionString("sql");
+        string connectionString = config.GetConnectionString("sql");
 
 
-        List<string> metrics = ["temperature", "pressure", "vibration"];
+        var metrics = SensorData.ValidMetrics;
 
         var input = items.ToList();
 
@@ -58,7 +58,7 @@ public sealed class SqlHightPerformanceImporter(JsonlReader processor, Appdbcont
             return new SensorImportResult(input.Count, 0, invalid, -1);
 
 
-        using var connection = new SqlConnection(_connectionString);
+        using var connection = new SqlConnection(connectionString);
         connection.Open();
         using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
         try

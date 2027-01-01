@@ -8,8 +8,7 @@ public record SensorData
     public DateTimeOffset Ts { get; set; }
     public decimal Value { get; set; }
     public int Seq { get; set; }
-}
-public enum Metric
-{
-    temperature, pressure, vibration
+
+
+   public static IReadOnlyCollection<string> ValidMetrics => ["temperature", "pressure", "vibration"];
 }
