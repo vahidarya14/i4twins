@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="README.md" />
+  </Folder>
   <Project Path="i4twins.Application/i4twins.Application.csproj" Id="cc468d19-9fd8-4169-8c21-7ad36a3b2b25" />
   <Project Path="i4twins.Domain/i4twins.Domain.csproj" Id="0ef438ba-08a0-45c0-bd41-88c4423d4b91" />
   <Project Path="i4twins.Infrastructure.Persistance/i4twins.Infrastructure.Persistance.csproj" Id="5b5b5776-5465-4a6e-a835-2fd660d4cac0" />
