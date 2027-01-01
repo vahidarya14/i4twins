@@ -23,6 +23,7 @@ builder.Services.AddSingleton(Channel.CreateBounded<ProcessingJob>(
         }));
 builder.Services.AddScoped<EfImporter>();
 builder.Services.AddScoped<EfImporter2>();
+builder.Services.AddScoped<AggregateService>();
 builder.Services.AddScoped<JsonlReader>();
 builder.Services.AddScoped<RuleEvaluationService>();
 builder.Services.AddScoped<SqlHightPerformanceImporter>();

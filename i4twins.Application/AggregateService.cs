@@ -21,10 +21,10 @@ public class AggregateService(Appdbcontext db)
             var result = new List<AggregateResult>();
             for (int i = 0; i < bucketCount; i += bucketSeconds)
             {
-                var From = from.AddSeconds(i);
-                var To = from.AddSeconds(i + bucketSeconds);
-                var _ls = query.Where(x => x.Ts >= From && x.Ts <= To).ToList();
-
+                var From2 = from.AddSeconds(i);
+                var To2 = From2.AddSeconds(bucketSeconds);
+                var _ls = query.Where(x => x.Ts >= From2 && x.Ts <= To2).ToList();
+                if (_ls.Count == 0) continue;
                 result.Add(new AggregateResult
                 {
                     DeviceId = deviceId,
@@ -34,7 +34,7 @@ public class AggregateService(Appdbcontext db)
                     To = from.AddSeconds(i + bucketSeconds),
                     Min = _ls.Min(x => x.Value),
                     Max = _ls.Max(x => x.Value),
-                    Count = _ls.Count
+                    Count =  _ls.Count
                 });
             }
 
